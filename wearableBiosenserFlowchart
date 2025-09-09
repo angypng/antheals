@@ -1,0 +1,23 @@
+from graphviz import Digraph
+
+# Simple flowchart for wearable biosensors
+flowchart = Digraph(format="png")
+
+# Steps
+flowchart.node("1", "Identify Physiological Parameter\n(e.g., glucose, heart rate, sweat pH)")
+flowchart.node("2", "Sensor Design\n(flexible, biocompatible materials,\nskin patches, wristbands)")
+flowchart.node("3", "Add Biosensing Element\n(e.g., enzymes, electrodes, optical parts)")
+flowchart.node("4", "Signal Transduction\n(Biological response → electrical signal)")
+flowchart.node("5", "Signal Processing\n(Filter noise, amplify data)")
+flowchart.node("6", "Data Output\n(Display on phone / device / cloud)")
+flowchart.node("7", "Clinical Validation\n(Test accuracy, safety, reliability)")
+flowchart.node("8", "Proven Wearable Biosensor\n(Ready for patient monitoring)")
+
+# Connections
+flowchart.edges([("1","2"), ("2","3"), ("3","4"),
+                 ("4","5"), ("5","6"), ("6","7"),
+                 ("7","8")])
+
+# Save diagram
+flowchart.render("wearable_biosensor_flowchart", cleanup=True)
+print("Flowchart saved as wearable_biosensor_flowchart.png")
